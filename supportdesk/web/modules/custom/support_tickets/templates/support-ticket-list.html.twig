@@ -1,0 +1,83 @@
+<div class="support-portal-page support-ticket-list">
+  <header class="support-portal-page__header">
+    <div class="support-portal-page__intro">
+      <p class="support-portal-page__eyebrow">{{ intro.eyebrow }}</p>
+      <h1 class="support-portal-page__title">{{ intro.title }}</h1>
+      <p class="support-portal-page__description">{{ intro.description }}</p>
+    </div>
+    <div class="support-portal-page__actions">
+      {{ create_link }}
+    </div>
+  </header>
+
+  <section class="support-portal-card support-ticket-list__filters-card">
+    <div class="support-ticket-list__filters-header">
+      <h2 class="support-portal-card__title">{{ 'Filter tickets'|t }}</h2>
+      <p class="support-portal-card__subtitle">{{ 'Search by keyword and narrow results by status, priority, or last updated date.'|t }}</p>
+    </div>
+    <div class="support-ticket-list__filters">
+      {{ filter_form }}
+    </div>
+  </section>
+
+  <section class="support-portal-card support-ticket-list__results-card">
+    <div class="support-portal-card__header">
+      <div>
+        <h2 class="support-portal-card__title">{{ 'Ticket results'|t }}</h2>
+        {% if total_count > 0 %}
+          <p class="support-portal-card__subtitle">{{ 'Showing @from-@to of @total ticket(s)'|t({'@from': page_info.from, '@to': page_info.to, '@total': total_count}) }}</p>
+        {% else %}
+          <p class="support-portal-card__subtitle">{{ 'No tickets match the current filters.'|t }}</p>
+        {% endif %}
+      </div>
+      {% if page_info.total_pages > 1 %}
+        <p class="support-ticket-list__page-summary">{{ 'Page @current of @total'|t({'@current': page_info.current, '@total': page_info.total_pages}) }}</p>
+      {% endif %}
+    </div>
+
+    {% if tickets %}
+      <div class="support-data-table support-data-table--tickets">
+        <div class="support-data-table__head">
+          <span>{{ 'ID'|t }}</span>
+          <span>{{ 'Title'|t }}</span>
+          <span>{{ 'Priority'|t }}</span>
+          <span>{{ 'Status'|t }}</span>
+          <span>{{ 'Assigned to'|t }}</span>
+          <span>{{ 'Changed'|t }}</span>
+          <span>{{ 'Actions'|t }}</span>
+        </div>
+        {% for ticket in tickets %}
+          <div class="support-data-table__row">
+            <span class="support-data-table__id">#{{ ticket.id }}</span>
+            <span class="support-data-table__title">
+              <a href="{{ ticket.url }}">{{ ticket.title }}</a>
+            </span>
+            <span class="support-data-table__badge">
+              <span class="ticket-badge ticket-badge--priority ticket-badge--priority-{{ ticket.priority }}">{{ ticket.priority_label }}</span>
+            </span>
+            <span class="support-data-table__badge">
+              <span class="ticket-badge ticket-badge--status ticket-badge--status-{{ ticket.status }}">{{ ticket.status_label }}</span>
+            </span>
+            <span class="support-data-table__meta">{{ ticket.assigned_to }}</span>
+            <span class="support-data-table__meta">
+              <time datetime="{{ ticket.changed_timestamp|date('c') }}">{{ ticket.changed }}</time>
+            </span>
+            <span class="support-data-table__actions">
+              {% for operation in ticket.operations %}
+                <a href="{{ operation.url }}" class="support-data-table__action">{{ operation.title }}</a>
+              {% endfor %}
+            </span>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="support-portal-empty">{{ 'No tickets found. Try adjusting your filters or create a new ticket.'|t }}</p>
+    {% endif %}
+
+    {% if total_count > per_page %}
+      <nav class="support-ticket-list__pager" aria-label="{{ 'Ticket list pagination'|t }}">
+        {{ pager }}
+      </nav>
+    {% endif %}
+  </section>
+</div>

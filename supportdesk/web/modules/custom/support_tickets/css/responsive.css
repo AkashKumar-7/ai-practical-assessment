@@ -1,0 +1,237 @@
+/* Responsive overrides for the support portal. */
+@media (max-width: 1100px) {
+  .support-ticket-filter-form__row--search {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .support-user-bulk-form__table,
+  .support-user-bulk-form__table thead,
+  .support-user-bulk-form__table tbody,
+  .support-user-bulk-form__table tr {
+    display: block;
+    width: 100%;
+  }
+
+  .support-user-bulk-form__table thead {
+    display: none;
+  }
+
+  .support-user-bulk-form__table tbody tr {
+    display: block;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border: 1px solid #edf2f7;
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  .support-user-bulk-form__table tbody td {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    padding: 0.5rem 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .support-user-bulk-form__table tbody td::before {
+    content: attr(data-label);
+    flex: 0 0 7rem;
+    color: #486581;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .support-user-bulk-form__table tbody td:first-child,
+  .support-user-bulk-form__table tbody td:last-child {
+    border: 0;
+    border-radius: 0;
+  }
+
+  .support-user-bulk-form__table tbody tr:hover td {
+    box-shadow: none;
+  }
+  
+
+  .support-ticket-filter-form__item--keyword {
+    grid-column: 1 / -1;
+  }
+
+  .support-user-filter-form__layout {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .support-user-filter-form__item--keyword {
+    grid-column: 1 / -1;
+  }
+
+  .support-workflow-settings-form__format-row {
+    grid-template-columns: 1fr;
+  }
+
+  .support-ticket-filter-form__row--dates {
+    grid-template-columns: 1fr;
+  }
+
+  .support-ticket-filter-form__actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 1200px) {
+  .support-ticket-board__columns {
+    grid-template-columns: repeat(3, minmax(220px, 1fr));
+  }
+
+  .support-ticket-customer-board__buckets {
+    grid-template-columns: 1fr;
+  }
+
+  .support-ticket-customer-filter-form__row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .support-ticket-customer-filter-form__item:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .support-ticket-customer-filter-form__actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .support-ticket-detail__layout,
+  .support-ticket-board__columns,
+  .support-ticket-customer-board__buckets,
+  .support-ticket-admin-dashboard__kpis,
+  .support-user-profile__layout,
+  .support-ticket-filter-form__row--search,
+  .support-ticket-filter-form__date-range,
+  .support-data-table__head,
+  .support-data-table__row {
+    grid-template-columns: 1fr;
+  }
+
+  .support-user-bulk-form__table,
+  .support-user-bulk-form__table thead,
+  .support-user-bulk-form__table tbody,
+  .support-user-bulk-form__table tr {
+    display: block;
+    width: 100%;
+  }
+
+  .support-user-bulk-form__table thead {
+    display: none;
+  }
+
+  .support-user-bulk-form__table tbody tr {
+    display: block;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border: 1px solid #edf2f7;
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  .support-user-bulk-form__table tbody td {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    padding: 0.5rem 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .support-user-bulk-form__table tbody td::before {
+    content: attr(data-label);
+    flex: 0 0 7rem;
+    color: #486581;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .support-user-bulk-form__table tbody td:first-child,
+  .support-user-bulk-form__table tbody td:last-child {
+    border: 0;
+    border-radius: 0;
+  }
+
+  .support-user-bulk-form__table tbody tr:hover td {
+    box-shadow: none;
+  }
+
+  .support-ticket-filter-form__item--keyword {
+    grid-column: auto;
+  }
+
+  .support-ticket-filter-form__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .support-ticket-filter-form__submit,
+  .support-ticket-filter-form__reset {
+    width: 100%;
+    text-align: center;
+  }
+
+  .support-data-table__head {
+    display: none;
+  }
+
+  .support-data-table__row {
+    gap: 0.5rem;
+  }
+
+  .support-ticket-customer-filter-form__row {
+    grid-template-columns: 1fr;
+  }
+
+  .support-ticket-customer-filter-form__item:first-child {
+    grid-column: auto;
+  }
+
+  .support-ticket-customer-filter-form__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .support-ticket-customer-filter-form__submit,
+  .support-ticket-customer-filter-form__reset {
+    width: 100%;
+    text-align: center;
+  }
+
+  .support-portal-page__header {
+    flex-direction: column;
+  }
+
+  .support-portal-page__actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .support-ticket-customer-board__create {
+    width: 100%;
+    text-align: center;
+  }
+
+  .support-user-profile__header {
+    flex-direction: column;
+  }
+
+  .support-user-profile__detail {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+}

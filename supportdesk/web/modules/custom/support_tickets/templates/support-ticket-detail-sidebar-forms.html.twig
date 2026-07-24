@@ -1,0 +1,11 @@
+{% if assignment_form %}
+  <div class="support-ticket-detail__assignment support-ticket-sidebar-detail-field">
+    {{ assignment_form }}
+  </div>
+  {{ priority_display }}
+{% endif %}
+{% if story_points_form %}
+  <div class="support-ticket-detail__story-points support-ticket-sidebar-detail-field">
+    {{ story_points_form }}
+  </div>
+{% endif %}

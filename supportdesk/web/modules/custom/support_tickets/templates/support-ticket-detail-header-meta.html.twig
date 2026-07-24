@@ -1,0 +1,6 @@
+<p class="support-ticket-detail__meta">
+  {{ 'Created by <strong>@author</strong> on @date'|t({'@author': ticket.author, '@date': ticket.created}) }}
+  {% if show_story_points %}
+    · {{ 'Story points: @points'|t({'@points': ticket.story_points}) }}
+  {% endif %}
+</p>

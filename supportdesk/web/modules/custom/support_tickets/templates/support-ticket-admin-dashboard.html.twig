@@ -1,0 +1,57 @@
+<div class="support-portal-page support-ticket-admin-dashboard">
+  <header class="support-portal-page__header">
+    <div class="support-portal-page__intro">
+      <p class="support-portal-page__eyebrow">{{ intro.eyebrow }}</p>
+      <h1 class="support-portal-page__title">{{ intro.title }}</h1>
+      <p class="support-portal-page__description">{{ intro.description }}</p>
+    </div>
+    <div class="support-portal-page__actions">
+      <a href="{{ list_url }}" class="button">{{ 'View all tickets'|t }}</a>
+    </div>
+  </header>
+
+  <div class="support-ticket-admin-dashboard__kpis">
+    {% for card in stats_cards %}
+      <article class="support-kpi-card support-kpi-card--{{ card.id }}">
+        <p class="support-kpi-card__label">{{ card.label }}</p>
+        <p class="support-kpi-card__value">{{ card.value }}</p>
+        <p class="support-kpi-card__hint">{{ card.hint }}</p>
+      </article>
+    {% endfor %}
+  </div>
+
+  <section class="support-portal-card support-ticket-admin-dashboard__stale">
+    <div class="support-portal-card__header">
+      <div>
+        <h2 class="support-portal-card__title">{{ 'Stale tickets'|t }}</h2>
+        <p class="support-portal-card__subtitle">{{ 'In progress for more than 5 days'|t }}</p>
+      </div>
+      <span class="support-portal-pill">{{ stale_tickets|length }}</span>
+    </div>
+
+    {% if stale_tickets %}
+      <div class="support-data-table support-data-table--stacked">
+        <div class="support-data-table__head">
+          <span>{{ 'ID'|t }}</span>
+          <span>{{ 'Title'|t }}</span>
+          <span>{{ 'Status'|t }}</span>
+          <span>{{ 'Last updated'|t }}</span>
+        </div>
+        {% for ticket in stale_tickets %}
+          <div class="support-data-table__row">
+            <span class="support-data-table__id">#{{ ticket.id }}</span>
+            <span class="support-data-table__title">
+              <a href="{{ ticket.url }}">{{ ticket.title }}</a>
+            </span>
+            <span class="support-data-table__badge">
+              <span class="ticket-badge ticket-badge--status ticket-badge--status-{{ ticket.status }}">{{ ticket.status_label }}</span>
+            </span>
+            <span class="support-data-table__meta">{{ ticket.age }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="support-portal-empty">{{ 'No stale tickets found. Great work keeping the queue moving.'|t }}</p>
+    {% endif %}
+  </section>
+</div>

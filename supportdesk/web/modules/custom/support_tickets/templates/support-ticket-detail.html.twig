@@ -1,0 +1,58 @@
+<article class="support-ticket-detail">
+  <header class="support-ticket-detail__header">
+    <div id="support-ticket-detail-messages" class="support-ticket-detail__messages">
+      {{ status_messages }}
+    </div>
+    <h1>{{ 'Ticket #@id: @title'|t({'@id': ticket.id, '@title': ticket.title}) }}</h1>
+    <div id="support-ticket-detail-badges">
+      {{ header_badges }}
+    </div>
+    <div id="support-ticket-detail-header-meta">
+      {{ header_meta }}
+    </div>
+    {% if edit_link or delete_link %}
+      <div class="support-ticket-detail__header-actions">
+        {{ edit_link }}
+        {{ delete_link }}
+      </div>
+    {% endif %}
+  </header>
+
+  <div class="support-ticket-detail__layout">
+    <div class="support-ticket-detail__main">
+      <section class="support-ticket-detail__description">
+        <h2 class="support-ticket-detail__section-title">{{ 'Description'|t }}</h2>
+        <div class="support-ticket-detail__description-text">{{ ticket.description_display }}</div>
+      </section>
+
+      <section class="support-ticket-detail__comments">
+        <div class="support-ticket-detail__comments-header">
+          {{ comments_heading }}
+          {% if comment_sort_form %}
+            {{ comment_sort_form }}
+          {% endif %}
+        </div>
+        {% if comment_form %}
+          <div class="support-ticket-detail__comment-form">
+            {{ comment_form }}
+          </div>
+        {% endif %}
+        <div id="support-ticket-detail-comments-list">
+          {{ comments_list }}
+        </div>
+      </section>
+    </div>
+
+    <aside class="support-ticket-detail__sidebar">
+      <div id="support-ticket-detail-meta-box" class="support-ticket-detail__meta-box">
+        {{ meta_box }}
+      </div>
+      <div id="support-ticket-detail-sidebar-forms">
+        {{ sidebar_forms }}
+      </div>
+      <div id="support-ticket-detail-sidebar-footer" class="support-ticket-detail__sidebar-footer">
+        {{ sidebar_footer }}
+      </div>
+    </aside>
+  </div>
+</article>

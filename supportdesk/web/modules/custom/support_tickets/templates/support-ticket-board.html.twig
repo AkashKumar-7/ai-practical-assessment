@@ -1,0 +1,48 @@
+<div class="support-portal-page support-ticket-board">
+  <header class="support-portal-page__header">
+    <div class="support-portal-page__intro">
+      <p class="support-portal-page__eyebrow">{{ intro.eyebrow }}</p>
+      <h1 class="support-portal-page__title">{{ intro.title }}</h1>
+      <p class="support-portal-page__description">{{ intro.description }}</p>
+    </div>
+    <div class="support-portal-page__actions">
+      <span class="support-portal-pill support-ticket-board__total">{{ '@count assigned ticket(s)'|t({'@count': total_count}) }}</span>
+    </div>
+  </header>
+
+  <section class="support-portal-card support-ticket-board__filters-card">
+    <div class="support-ticket-board__filters-header">
+      <h2 class="support-portal-card__title">{{ 'Filter board'|t }}</h2>
+      <p class="support-portal-card__subtitle">
+        {% if using_default_dates %}
+          {{ 'Showing tickets updated in the last 15 days. Adjust the filters to see more.'|t }}
+        {% else %}
+          {{ 'Narrow your assigned tickets by keyword, status, priority, or updated date.'|t }}
+        {% endif %}
+      </p>
+    </div>
+    <div class="support-ticket-board__filters">
+      {{ filter_form }}
+    </div>
+  </section>
+
+  <section class="support-portal-card support-ticket-board__board-card">
+    <div class="support-ticket-board__columns">
+      {% for status, column in columns %}
+        <section class="support-ticket-board__column support-ticket-board__column--{{ status }}">
+          <header class="support-ticket-board__column-header">
+            <h2 class="support-ticket-board__column-title">{{ column.label }}</h2>
+            <span class="support-ticket-board__column-count">{{ column.count }}</span>
+          </header>
+          <div class="support-ticket-board__cards">
+            {% for card in column.cards %}
+              {{ card }}
+            {% else %}
+              <p class="support-ticket-board__empty">{{ 'No tickets in this column'|t }}</p>
+            {% endfor %}
+          </div>
+        </section>
+      {% endfor %}
+    </div>
+  </section>
+</div>

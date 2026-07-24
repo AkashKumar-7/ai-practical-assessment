@@ -1,0 +1,56 @@
+<div class="support-portal-page support-ticket-customer-board">
+  <header class="support-portal-page__header">
+    <div class="support-portal-page__intro">
+      <p class="support-portal-page__eyebrow">{{ intro.eyebrow }}</p>
+      <h1 class="support-portal-page__title">{{ intro.title }}</h1>
+      <p class="support-portal-page__description">{{ intro.description }}</p>
+    </div>
+    <div class="support-portal-page__actions">
+      <span class="support-portal-pill support-ticket-customer-board__total">{{ '@count request(s)'|t({'@count': total_count}) }}</span>
+      {{ create_link }}
+    </div>
+  </header>
+
+  <section class="support-portal-card support-ticket-customer-board__filters-card">
+    {{ filter_form }}
+  </section>
+
+  <section class="support-portal-card support-ticket-customer-board__requests-card">
+    <div class="support-portal-card__header">
+      <div>
+        <h2 class="support-portal-card__title">{{ 'Your requests'|t }}</h2>
+        <p class="support-portal-card__subtitle">{{ 'Tickets are grouped by where they are in the support workflow.'|t }}</p>
+      </div>
+    </div>
+
+    <div class="support-ticket-customer-board__buckets">
+      {% for key, bucket in buckets %}
+        <section class="support-ticket-customer-board__bucket support-ticket-customer-board__bucket--{{ key }}">
+          <header class="support-ticket-customer-board__bucket-header">
+            <h3 class="support-ticket-customer-board__bucket-title">{{ bucket.label }}</h3>
+            <span class="support-ticket-customer-board__bucket-count">{{ bucket.count }}</span>
+          </header>
+          <div class="support-ticket-customer-board__bucket-body">
+            {% for ticket in bucket.tickets %}
+              <article class="support-ticket-customer-board__ticket">
+                <div class="support-ticket-customer-board__ticket-top">
+                  <span class="support-ticket-customer-board__ticket-id">#{{ ticket.id }}</span>
+                  <span class="ticket-badge ticket-badge--priority ticket-badge--priority-{{ ticket.priority }}">{{ ticket.priority_label }}</span>
+                </div>
+                <h4 class="support-ticket-customer-board__ticket-title">
+                  <a href="{{ ticket.url }}">{{ ticket.title }}</a>
+                </h4>
+                <div class="support-ticket-customer-board__ticket-meta">
+                  <span class="ticket-badge ticket-badge--status ticket-badge--status-{{ ticket.status }}">{{ ticket.status_label }}</span>
+                  <time datetime="{{ ticket.changed_iso }}">{{ 'Updated @date'|t({'@date': ticket.changed}) }}</time>
+                </div>
+              </article>
+            {% else %}
+              <p class="support-ticket-customer-board__empty">{{ 'No requests in this group yet.'|t }}</p>
+            {% endfor %}
+          </div>
+        </section>
+      {% endfor %}
+    </div>
+  </section>
+</div>

@@ -1,0 +1,45 @@
+<div class="support-portal-page support-user-list">
+  <header class="support-portal-page__header">
+    <div class="support-portal-page__intro">
+      <p class="support-portal-page__eyebrow">{{ intro.eyebrow }}</p>
+      <h1 class="support-portal-page__title">{{ intro.title }}</h1>
+      <p class="support-portal-page__description">{{ intro.description }}</p>
+    </div>
+  </header>
+
+  <section class="support-portal-card support-user-list__filters-card">
+    <div class="support-user-list__filters-header">
+      <h2 class="support-portal-card__title">{{ 'Filter users'|t }}</h2>
+      <p class="support-portal-card__subtitle">{{ 'Search by name or email and narrow results by status or role.'|t }}</p>
+    </div>
+    <div class="support-user-list__filters">
+      {{ filter_form }}
+    </div>
+  </section>
+
+  <section class="support-portal-card support-user-list__results-card">
+    <div class="support-portal-card__header">
+      <div>
+        <h2 class="support-portal-card__title">{{ 'User results'|t }}</h2>
+        {% if total_count > 0 %}
+          <p class="support-portal-card__subtitle">{{ 'Showing @from-@to of @total user(s)'|t({'@from': page_info.from, '@to': page_info.to, '@total': total_count}) }}</p>
+        {% else %}
+          <p class="support-portal-card__subtitle">{{ 'No users match the current filters.'|t }}</p>
+        {% endif %}
+      </div>
+      {% if page_info.total_pages > 1 %}
+        <p class="support-user-list__page-summary">{{ 'Page @current of @total'|t({'@current': page_info.current, '@total': page_info.total_pages}) }}</p>
+      {% endif %}
+    </div>
+
+    <div class="support-user-list__table">
+      {{ list_form }}
+    </div>
+
+    {% if pager %}
+      <div class="support-user-list__pager">
+        {{ pager }}
+      </div>
+    {% endif %}
+  </section>
+</div>

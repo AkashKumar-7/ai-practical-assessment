@@ -1,0 +1,98 @@
+<article class="support-user-profile">
+  <header class="support-user-profile__header">
+    <div class="support-user-profile__identity">
+      <div class="support-user-profile__avatar" aria-hidden="true">{{ profile.initials }}</div>
+      <div class="support-user-profile__intro">
+        <p class="support-user-profile__eyebrow">
+          {% if profile.is_own_account %}
+            {{ 'My account'|t }}
+          {% else %}
+            {{ 'User profile'|t }}
+          {% endif %}
+        </p>
+        <h1 class="support-user-profile__name">{{ profile.display_name }}</h1>
+        <p class="support-user-profile__username">@{{ profile.username }}</p>
+        <div class="support-user-profile__badges">
+          <span class="support-user-profile__status support-user-profile__status--{{ profile.status }}">
+            {{ profile.status_label }}
+          </span>
+          {% for role in profile.roles %}
+            <span class="support-user-profile__role support-user-profile__role--{{ role.id|clean_class }}">
+              {{ role.label }}
+            </span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    {% if edit_link %}
+      <div class="support-user-profile__actions">
+        {{ edit_link }}
+      </div>
+    {% endif %}
+  </header>
+
+  {% if profile.stats %}
+    <div class="support-user-profile__stats">
+      {% for stat in profile.stats %}
+        <div class="support-user-profile__stat-card">
+          <p class="support-user-profile__stat-label">{{ stat.label }}</p>
+          <p class="support-user-profile__stat-value">{{ stat.value }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <div class="support-user-profile__layout">
+    <section class="support-user-profile__card">
+      <h2 class="support-user-profile__section-title">{{ 'Account details'|t }}</h2>
+      <dl class="support-user-profile__details">
+        <div class="support-user-profile__detail">
+          <dt>{{ 'Username'|t }}</dt>
+          <dd>{{ profile.username }}</dd>
+        </div>
+        {% if profile.email %}
+          <div class="support-user-profile__detail">
+            <dt>{{ 'Email'|t }}</dt>
+            <dd><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></dd>
+          </div>
+        {% endif %}
+        <div class="support-user-profile__detail">
+          <dt>{{ 'User ID'|t }}</dt>
+          <dd>#{{ profile.id }}</dd>
+        </div>
+        <div class="support-user-profile__detail">
+          <dt>{{ 'Account status'|t }}</dt>
+          <dd>{{ profile.status_label }}</dd>
+        </div>
+        <div class="support-user-profile__detail">
+          <dt>{{ 'Roles'|t }}</dt>
+          <dd>
+            {% if profile.roles %}
+              <ul class="support-user-profile__role-list">
+                {% for role in profile.roles %}
+                  <li>{{ role.label }}</li>
+                {% endfor %}
+              </ul>
+            {% else %}
+              {{ 'No roles assigned'|t }}
+            {% endif %}
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="support-user-profile__card">
+      <h2 class="support-user-profile__section-title">{{ 'Activity'|t }}</h2>
+      <dl class="support-user-profile__details">
+        <div class="support-user-profile__detail">
+          <dt>{{ 'Member for'|t }}</dt>
+          <dd>{{ profile.member_since }}</dd>
+        </div>
+        <div class="support-user-profile__detail">
+          <dt>{{ 'Last access'|t }}</dt>
+          <dd>{{ profile.last_access }}</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</article>

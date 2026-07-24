@@ -1,0 +1,22 @@
+{% if comments is empty %}
+  <p class="support-ticket-detail__no-comments">{{ 'No comments yet.'|t }}</p>
+{% else %}
+  <ul class="support-ticket-detail__comment-list">
+    {% for comment in comments %}
+      <li class="support-ticket-detail__comment">
+        <div class="support-ticket-detail__comment-meta">
+          <strong>{{ comment.author }}</strong>
+          <time datetime="{{ comment.created_iso }}">{{ comment.created }}</time>
+        </div>
+        <div class="support-ticket-detail__comment-body">
+          {{ comment.message }}
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+  {% if load_more %}
+    <div class="support-ticket-detail__load-more-wrapper">
+      {{ load_more }}
+    </div>
+  {% endif %}
+{% endif %}

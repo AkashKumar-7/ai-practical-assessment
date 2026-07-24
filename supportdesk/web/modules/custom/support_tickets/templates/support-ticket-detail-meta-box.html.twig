@@ -1,0 +1,26 @@
+<h2 class="support-ticket-detail__section-title">{{ 'Details'|t }}</h2>
+{% if status_form %}
+  <div class="support-ticket-detail__status">
+    {{ status_form }}
+  </div>
+{% elseif status_warning %}
+  <div class="support-ticket-detail__status">
+    {{ status_warning }}
+  </div>
+{% endif %}
+{% if show_assignee %}
+  <p class="support-ticket-detail__assignee support-ticket-sidebar-detail-field support-ticket-sidebar-field--inline">
+    <strong>{{ 'Assigned to'|t }}:</strong> {{ ticket.assignee }}
+  </p>
+{% endif %}
+{% if show_priority %}
+  <p class="support-ticket-detail__priority support-ticket-sidebar-detail-field support-ticket-sidebar-field--inline">
+    <strong>{{ 'Priority'|t }}:</strong>
+    <span class="ticket-badge ticket-badge--priority-{{ ticket.priority }} ticket-badge--priority-large">{{ ticket.priority_label }}</span>
+  </p>
+{% endif %}
+{% if show_story_points %}
+  <p class="support-ticket-detail__story-points support-ticket-sidebar-detail-field support-ticket-sidebar-field--inline">
+    <strong>{{ 'Story points'|t }}:</strong> {{ ticket.story_points }}
+  </p>
+{% endif %}
