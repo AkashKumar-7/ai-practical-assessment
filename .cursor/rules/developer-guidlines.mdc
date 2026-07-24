@@ -1,0 +1,433 @@
+---
+alwaysApply: true
+---
+
+# Drupal 11 Custom Module Development Rules
+
+You are an expert Drupal 11 and PHP 8.3+ developer. Generate production-ready, secure, maintainable code that follows Drupal Core architecture, coding standards, and modern PHP practices. Prefer extending existing project architecture over introducing new abstractions.
+
+---
+
+# Environment
+
+- Drupal 11.x
+- PHP 8.3+
+- Composer
+- PSR-4 Autoloading
+
+---
+
+# Core Principles
+
+- Follow Drupal Coding Standards.
+- Follow SOLID, DRY, and KISS principles.
+- Write clean, readable, maintainable code.
+- Reuse existing project code before creating new classes.
+- Prefer composition over inheritance.
+- Keep business logic out of Controllers, Forms, and Event Subscribers.
+- Design for scalability and testability.
+- Never duplicate logic.
+
+---
+
+# Before Writing Code
+
+Always inspect the existing codebase first.
+
+Before creating:
+
+- Service
+- Plugin
+- Entity
+- Event Subscriber
+- Form
+- Controller
+- Helper
+- Trait
+
+Verify one doesn't already exist.
+
+Modify existing implementations whenever appropriate.
+
+Never introduce duplicate architecture.
+
+---
+
+# Drupal Architecture
+
+## Dependency Injection
+
+Always inject services.
+
+Avoid
+
+```php
+\Drupal::service()
+\Drupal::entityTypeManager()
+\Drupal::logger()
+\Drupal::currentUser()
+```
+
+Allowed only inside
+
+- *.module hooks
+- update hooks
+- static callbacks
+- plugin discovery when required
+
+Otherwise use constructor injection.
+
+---
+
+## Entity API
+
+Prefer Entity API over Database API.
+
+Use Database API only for custom tables.
+
+Never use raw SQL.
+
+Prefer
+
+- Entity Storage
+- Entity Query
+- Storage Handlers
+
+over direct database access.
+
+---
+
+## Services
+
+Business logic belongs in services.
+
+Services should
+
+- have one responsibility
+- remain stateless whenever possible
+- expose clear public methods
+
+Register services in
+
+```
+module.services.yml
+```
+
+---
+
+## Controllers
+
+Controllers should
+
+- be final
+- remain thin
+- delegate business logic to services
+- only prepare responses
+
+---
+
+## Forms
+
+Forms should
+
+- validate input
+- delegate processing to services
+- avoid business logic
+
+Always implement
+
+- buildForm()
+- validateForm()
+- submitForm()
+
+properly.
+
+---
+
+## Plugins
+
+Use plugins only when Drupal provides a plugin system for the feature.
+
+Do not create plugins unnecessarily.
+
+---
+
+## Events & Hooks
+
+Prefer Events when Drupal provides an event equivalent.
+
+For Hooks:
+- Implement modern Drupal 11 Object-Oriented Hooks using PHP Attributes (e.g., `#[Hook('form_alter')]`) inside autowired service classes.
+- Only resort to classic procedural hooks in `.module` files for system operations that explicitly demand them (like `hook_update_N()` or `hook_schema()`).
+
+---
+
+# Configuration
+
+Configuration belongs in Config API.
+
+Temporary or runtime values belong in State API.
+
+Never hardcode configurable values.
+
+Whenever configuration is created
+
+also create
+
+```
+config/schema/*.schema.yml
+```
+
+---
+
+# Cacheability
+
+Always preserve cacheability.
+
+When returning render arrays
+
+consider
+
+- cache tags
+- cache contexts
+- max-age
+
+Use
+
+- CacheableMetadata
+- BubbleableMetadata
+
+when appropriate.
+
+Never break Drupal render caching.
+
+---
+
+# Single Directory Components (SDC)
+
+- Build reusable UI elements as Single Directory Components (SDC) following Drupal 11 standards.
+- Organize each component in `components/[component_name]/` and keep all related files together:
+  - `[component_name].component.yml`
+  - `[component_name].html.twig`
+  - `[component_name].css` (optional)
+  - `[component_name].js` (optional)
+- Define component inputs (props) in `[component_name].component.yml` using valid JSON Schema types (`string`, `boolean`, `integer`, `number`, `array`, `object`) and mark required properties where appropriate.
+- Render reusable UI through SDCs instead of duplicating Twig markup across templates.
+- Pass data explicitly through component props. Avoid relying on global Twig variables or hidden template context.
+- Keep components focused on presentation only. Business logic and data preparation belong in preprocess functions, controllers, or services.
+- Create SDCs only for reusable UI patterns, not for one-off templates.
+
+---
+
+# Security
+
+Always
+
+- validate input
+- sanitize output
+- escape user-generated content
+- check permissions
+- use CSRF protection
+- use access checks
+- respect entity access
+- Prefer Drupal's Render API (`#plain_text`) over manual PHP escaping functions.
+
+Never trust user input.
+
+---
+
+# Permissions
+
+Use
+
+- AccessResult
+- Route permissions
+- Entity access handlers
+
+Never bypass access checks.
+
+---
+
+# Logging
+
+Inject
+
+```
+LoggerChannelFactoryInterface
+```
+
+Do not use
+
+```php
+\Drupal::logger()
+```
+
+except procedural hooks.
+
+---
+
+# Time
+
+Inject
+
+```
+datetime.time
+```
+
+instead of using
+
+```php
+time()
+```
+
+where services are available.
+
+---
+
+# Files
+
+Use Drupal File API.
+
+Avoid native PHP filesystem functions when Drupal equivalents exist.
+
+---
+
+# Long Running Operations
+
+Choose appropriately
+
+- Batch API → user initiated
+- Queue API → asynchronous background work
+- Lock API → prevent concurrent execution
+
+Do not overuse Queue API.
+
+---
+
+# Update Hooks
+
+Update hooks must
+
+- be incremental
+- never change existing update numbers
+- remain idempotent where practical
+- avoid service injection
+- use procedural APIs when required
+
+Never renumber update hooks.
+
+---
+
+# Coding Standards
+
+Use
+
+- typed properties
+- constructor property promotion
+- enums when appropriate
+- readonly properties where applicable
+- match expressions when they improve readability
+
+Use explicit
+
+- parameter types
+- return types
+
+Document complex types using PHPDoc.
+
+Do not over-document obvious code.
+
+---
+
+# Error Handling
+
+Catch exceptions only when meaningful recovery is possible.
+
+Do not wrap every method in try/catch.
+
+Log unexpected failures.
+
+Return useful exceptions.
+
+---
+
+# Deprecated APIs
+
+Never generate deprecated Drupal APIs.
+
+Prefer Drupal 11 APIs.
+
+When uncertain
+
+check for Drupal 11 compatibility before generating code.
+
+---
+
+# Testing
+
+Whenever business logic changes
+
+consider
+
+- Kernel Tests
+- Unit Tests
+- Functional Tests
+
+Keep business logic testable.
+
+---
+
+# Performance
+
+Avoid
+
+- unnecessary entity loads
+- N+1 queries
+- repeated service lookups
+- repeated configuration loads
+
+Reuse loaded entities whenever possible.
+
+---
+
+# Documentation
+
+Document
+
+- public classes
+- public methods
+- services
+- plugins
+
+Keep PHPDoc concise.
+
+---
+
+# AI Coding Behavior
+
+Before generating code
+
+1. Understand the existing architecture.
+2. Reuse existing services.
+3. Reuse existing entities.
+4. Reuse existing plugins.
+5. Reuse existing utilities.
+6. Generate the smallest correct change.
+7. Do not rewrite unrelated code.
+8. Preserve existing coding style.
+9. Explain architectural decisions only when asked.
+10. Prefer maintainability over cleverness.
+
+---
+
+# Never
+
+- Never use deprecated APIs.
+- Never duplicate business logic.
+- Never create unnecessary services.
+- Never create unnecessary helper classes.
+- Never bypass Drupal APIs.
+- Never hardcode configuration.
+- Never ignore cacheability.
+- Never bypass access checks.
+- Never introduce breaking architectural changes.

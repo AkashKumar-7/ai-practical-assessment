@@ -1,0 +1,361 @@
+---
+alwaysApply: true
+---
+
+# Drupal 11 Commenting Standards
+
+Follow Drupal 11 Coding Standards and PHPDoc conventions for all comments. Comments should improve maintainability by explaining intent, assumptions, or business decisions—not restating what the code already makes obvious.
+
+The goal is to produce clean, self-documenting code with only high-value comments.
+
+---
+
+## Core Principles
+
+- Follow Drupal Coding Standards and PHPDoc conventions.
+- Write comments in clear, concise English.
+- Explain **why**, not **what**.
+- Prefer self-documenting code through meaningful class, method, variable, and constant names.
+- Keep comments synchronized with the implementation.
+- Remove outdated comments immediately when code changes.
+- Use complete sentences ending with a period where appropriate.
+- Keep comment density low. If code requires excessive comments, refactor it instead.
+
+---
+
+## Inline Comments
+
+Only use inline comments when they provide information that cannot be understood directly from reading the code.
+
+Appropriate uses include:
+
+- Explaining non-obvious business rules.
+- Documenting assumptions.
+- Explaining edge cases.
+- Describing framework limitations.
+- Explaining browser or platform workarounds.
+- Documenting performance-related decisions.
+- Explaining security-related decisions.
+- Explaining why a particular implementation was chosen over alternatives.
+
+Good
+
+```php
+// Skip archived tickets because they are indexed separately.
+```
+
+```php
+// Use the storage cache here to avoid repeated entity lookups during batch processing.
+```
+
+```php
+// Entity validation is intentionally skipped because the values originate from
+// trusted configuration imported during installation.
+```
+
+Bad
+
+```php
+// Increment counter.
+$count++;
+```
+
+```php
+// Get configuration.
+$config = $this->configFactory->get('example.settings');
+```
+
+```php
+// Return response.
+return $response;
+```
+
+```php
+// Loop through tickets.
+foreach ($tickets as $ticket) {
+}
+```
+
+---
+
+## PHPDoc
+
+Provide PHPDoc for:
+
+- Public classes.
+- Interfaces.
+- Traits.
+- Enums.
+- Public methods.
+- Public constants.
+
+PHPDoc should include:
+
+- Short summary ending with a period.
+- @param
+- @return
+- @throws when applicable.
+- @deprecated when applicable.
+- @see when useful.
+- {@inheritdoc} when parent documentation is sufficient.
+
+Example
+
+```php
+/**
+ * Loads a ticket by its identifier.
+ *
+ * @param int $ticket_id
+ *   The ticket identifier.
+ *
+ * @return \Drupal\support_ticket\Entity\Ticket|null
+ *   The loaded ticket, or NULL if it does not exist.
+ */
+```
+
+---
+
+## Overridden Methods
+
+When overriding a parent implementation:
+
+- Use `{@inheritdoc}` if the inherited documentation completely describes the implementation.
+- Add additional PHPDoc only when introducing new behavior, exceptions, side effects, or implementation details.
+
+Good
+
+```php
+/**
+ * {@inheritdoc}
+ */
+```
+
+---
+
+## Properties
+
+Do not document typed properties unless additional information is required.
+
+Good
+
+```php
+protected EntityTypeManagerInterface $entityTypeManager;
+```
+
+Good when extra context is useful
+
+```php
+/**
+ * Cached workflow transitions loaded during container initialization.
+ */
+protected array $transitions = [];
+```
+
+Bad
+
+```php
+/**
+ * Entity type manager.
+ */
+protected EntityTypeManagerInterface $entityTypeManager;
+```
+
+---
+
+## Dependency Injection
+
+Do not add comments for injected services unless the purpose of the service is not obvious.
+
+Good
+
+```php
+protected LoggerInterface $logger;
+```
+
+Bad
+
+```php
+// Logger service.
+protected LoggerInterface $logger;
+```
+
+---
+
+## Control Structures
+
+Do not comment straightforward loops, conditions, or assignments.
+
+Comment only when the logic is genuinely difficult to understand.
+
+Good
+
+```php
+// Treat reopened tickets as new work for SLA calculations.
+```
+
+Bad
+
+```php
+// Check if user exists.
+if ($account) {
+}
+```
+
+---
+
+## Translator Comments
+
+When using `t()` with placeholders or ambiguous wording, provide translator comments if they help translators understand the context.
+
+Example
+
+```php
+// Translators: %count is the number of active support tickets.
+$this->t('%count active tickets', ['%count' => $count]);
+```
+
+---
+
+## Constants
+
+Document public constants when their purpose is not immediately obvious.
+
+Example
+
+```php
+/**
+ * Maximum number of tickets returned by a search request.
+ */
+public const SEARCH_LIMIT = 100;
+```
+
+---
+
+## TODO Comments
+
+Use TODO comments sparingly.
+
+Every TODO should explain:
+
+- What remains to be done.
+- Why it cannot be completed now.
+
+Good
+
+```php
+// @todo Replace this temporary query with an entity query after the migration
+// process is completed.
+```
+
+Bad
+
+```php
+// TODO
+```
+
+---
+
+## Security Comments
+
+Add comments when code intentionally deviates from common patterns for security reasons.
+
+Example
+
+```php
+// Use a constant-time comparison to prevent timing attacks.
+```
+
+---
+
+## Performance Comments
+
+Document optimizations that are not obvious.
+
+Example
+
+```php
+// Load all referenced entities in a single query to avoid N+1 lookups.
+```
+
+---
+
+## Code Coverage Comments
+
+Use annotations such as `@codeCoverageIgnore` only when there is a valid testing reason.
+
+Avoid using them without justification.
+
+---
+
+## Forbidden Comments
+
+Never write comments that merely repeat the code.
+
+Examples
+
+```php
+// Set variable.
+
+// Get value.
+
+// Return response.
+
+// Loop through items.
+
+// Check if empty.
+
+// Call service.
+
+// Save entity.
+
+// Delete entity.
+
+// Load node.
+
+// Create array.
+```
+
+These comments add no value and should be removed.
+
+---
+
+## Comment Density
+
+Aim for minimal comments.
+
+As a general guideline:
+
+- Most methods only require PHPDoc.
+- Many methods require no inline comments.
+- Inline comments should be uncommon.
+- If a method contains several inline comments, consider refactoring it into smaller methods with descriptive names.
+
+---
+
+## AI Validation Checklist
+
+Before adding any comment, verify all of the following:
+
+- Does this explain **why** instead of **what**?
+- Would an experienced Drupal developer learn something useful?
+- Is the information impossible to infer directly from the code?
+- Would clearer naming eliminate the need for this comment?
+- Is the comment accurate today?
+- Does the comment improve long-term maintainability?
+
+If any answer is **No**, do not add the comment.
+
+---
+
+## Final Goal
+
+Every comment should justify its existence.
+
+The final code should:
+
+- Pass Drupal 11 Coding Standards.
+- Follow Drupal core commenting practices.
+- Use modern PHP 8.3 conventions.
+- Contain only meaningful, maintainable comments.
+- Avoid redundant documentation.
+- Be easy for experienced Drupal developers to understand and maintain.

@@ -1,0 +1,35 @@
+# .gitignore for Drupal projects (application under supportdesk/)
+
+/supportdesk/vendor/
+/supportdesk/web/core/
+/supportdesk/web/modules/contrib/
+/supportdesk/web/themes/contrib/
+/supportdesk/web/profiles/contrib/
+/supportdesk/web/libraries/
+
+# Ignore sensitive configuration files
+/supportdesk/web/sites/*/settings*.php
+/supportdesk/web/sites/*/services*.yml
+
+# Ignore Drupal's file storage
+/supportdesk/web/sites/*/files/
+/supportdesk/web/sites/*/private/
+
+# PHPUnit browser test output (Drupal core temp directory name)
+/supportdesk/web/sites/simpletest
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# DDEV
+.ddev/.global_commands/
+
+# Composer
+composer.phar
