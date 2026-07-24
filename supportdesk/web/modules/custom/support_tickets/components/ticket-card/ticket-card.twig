@@ -1,0 +1,14 @@
+<article class="ticket-card{% if terminal %} ticket-card--terminal{% endif %}">
+  <div class="ticket-card__top">
+    <span class="ticket-card__id">#{{ id }}</span>
+    <span class="ticket-badge ticket-badge--priority ticket-badge--priority-{{ priority }}">{{ priority_label }}</span>
+  </div>
+  <h3 class="ticket-card__title">
+    <a href="{{ url }}">{{ title }}</a>
+  </h3>
+  {% if changed %}
+    <p class="ticket-card__meta">
+      <time datetime="{{ changed_iso }}">{{ 'Updated @date'|t({'@date': changed}) }}</time>
+    </p>
+  {% endif %}
+</article>

@@ -1,0 +1,42 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: ticket-card
+description: Card for Kanban board ticket display
+status: stable
+props:
+  type: object
+  required:
+    - id
+    - title
+    - priority
+    - priority_label
+    - status
+    - url
+    - terminal
+  properties:
+    id:
+      type: integer
+      title: Ticket ID
+    title:
+      type: string
+      title: Ticket title
+    priority:
+      type: string
+      title: Priority machine name
+    priority_label:
+      type: string
+      title: Priority label
+    status:
+      type: string
+      title: Status machine name
+    url:
+      type: string
+      title: Ticket detail URL
+    terminal:
+      type: boolean
+      title: Whether ticket is in a terminal state
+    changed:
+      type: string
+      title: Last updated label
+    changed_iso:
+      type: string
+      title: Last updated ISO timestamp

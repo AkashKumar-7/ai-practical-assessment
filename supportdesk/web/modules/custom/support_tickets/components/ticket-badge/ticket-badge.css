@@ -1,0 +1,17 @@
+.ticket-badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.ticket-badge--priority-low { background: #e8f5e9; color: #2e7d32; }
+.ticket-badge--priority-medium { background: #fff8e1; color: #f57f17; }
+.ticket-badge--priority-high { background: #ffebee; color: #c62828; }
+
+.ticket-badge--status-open { background: #e3f2fd; color: #1565c0; }
+.ticket-badge--status-in_progress { background: #ede7f6; color: #4527a0; }
+.ticket-badge--status-resolved { background: #e8f5e9; color: #2e7d32; }
+.ticket-badge--status-closed { background: #eceff1; color: #455a64; }
+.ticket-badge--status-cancelled { background: #fafafa; color: #9e9e9e; }

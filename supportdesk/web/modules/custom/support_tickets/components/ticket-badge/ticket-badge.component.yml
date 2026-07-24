@@ -1,0 +1,23 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: ticket-badge
+description: Badge for ticket priority or status
+status: stable
+props:
+  type: object
+  required:
+    - badge_type
+    - value
+    - label
+  properties:
+    badge_type:
+      type: string
+      title: Badge type
+      enum:
+        - priority
+        - status
+    value:
+      type: string
+      title: Machine value
+    label:
+      type: string
+      title: Human-readable label
