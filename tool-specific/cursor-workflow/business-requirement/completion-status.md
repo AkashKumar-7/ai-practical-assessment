@@ -1,0 +1,2 @@
+What Counts as Complete
+For your feedback to be useful, your submission should include a working frontend, working backend, database persistence, database setup or migration files, seed data, README setup instructions, basic tests, prompt history, requirement analysis, design notes, reflection, and a PR description. If pieces are missing you will still get feedback — it just won't reflect the full picture, and the growth pointers will focus on filling those gaps.
