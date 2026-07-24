@@ -1,0 +1,13 @@
+name: Support Tickets
+type: module
+description: 'Support ticket management with enforced status workflow.'
+package: Custom
+core_version_requirement: ^11
+configure: support_tickets.workflow_config
+dependencies:
+  - drupal:user
+  - drupal:filter
+  - drupal:editor
+  - drupal:ckeditor5
+  - drupal:text
+  - drupal:file

@@ -1,0 +1,409 @@
+<?php
+
+/**
+ * @file
+ * Install and uninstall hooks for support_tickets.
+ */
+
+declare(strict_types=1);
+
+use Drupal\support_tickets\Entity\SupportTicketComment;
+use Drupal\support_tickets\Entity\SupportTicketInterface;
+use Drupal\user\Entity\Role;
+use Drupal\user\Entity\User;
+
+/**
+ * Implements hook_install().
+ */
+function support_tickets_install(): void {
+  _support_tickets_prepare_front_page();
+  _support_tickets_create_roles();
+  _support_tickets_create_users();
+  _support_tickets_create_sample_tickets();
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function support_tickets_uninstall(): void {
+  _support_tickets_delete_demo_users();
+  _support_tickets_delete_roles();
+  _support_tickets_restore_front_page();
+
+  $config_factory = \Drupal::configFactory();
+  foreach (['support_tickets.settings', 'support_tickets.workflow'] as $config_name) {
+    $config_factory->getEditable($config_name)->delete();
+  }
+
+  if ($config_factory->get('views.view.support_users')->get('status') !== NULL) {
+    $config_factory->getEditable('views.view.support_users')->delete();
+  }
+}
+
+/**
+ * Stores the previous front page and points anonymous visitors to login.
+ */
+function _support_tickets_prepare_front_page(): void {
+  $state = \Drupal::state();
+  if ($state->get('support_tickets.install_front_page_previous') === NULL) {
+    $current_front = (string) \Drupal::config('system.site')->get('page.front');
+    $previous = $current_front === '/user/login' ? '/node' : $current_front;
+    $state->set('support_tickets.install_front_page_previous', $previous);
+  }
+
+  \Drupal::configFactory()->getEditable('system.site')
+    ->set('page.front', '/user/login')
+    ->save();
+}
+
+/**
+ * Restores the front page saved during install.
+ */
+function _support_tickets_restore_front_page(): void {
+  $state = \Drupal::state();
+  $config = \Drupal::configFactory()->getEditable('system.site');
+  $previous = $state->get('support_tickets.install_front_page_previous');
+
+  if ($previous !== NULL) {
+    $config->set('page.front', $previous)->save();
+    $state->delete('support_tickets.install_front_page_previous');
+    return;
+  }
+
+  if ($config->get('page.front') === '/user/login') {
+    $config->set('page.front', '/node')->save();
+  }
+}
+
+/**
+ * Creates support ticket roles with permissions.
+ */
+function _support_tickets_create_roles(): void {
+  $roles = [
+    'support_customer' => [
+      'label' => 'Support Customer',
+      'permissions' => [
+        'create support tickets',
+        'view own support tickets',
+        'delete own support tickets',
+        'add ticket comments',
+        'use text format basic_html',
+        'access content',
+      ],
+    ],
+    'support_agent' => [
+      'label' => 'Support Agent',
+      'permissions' => [
+        'view all support tickets',
+        'assign support tickets',
+        'edit assigned support tickets',
+        'transition support tickets',
+        'add ticket comments',
+        'use text format basic_html',
+        'access support ticket board',
+        'access content',
+      ],
+    ],
+    'support_admin' => [
+      'label' => 'Support Administrator',
+      'permissions' => [
+        'administer support tickets',
+        'create support tickets',
+        'view all support tickets',
+        'edit support tickets',
+        'assign support tickets',
+        'edit assigned support tickets',
+        'transition support tickets',
+        'add ticket comments',
+        'use text format basic_html',
+        'delete support tickets',
+        'access support ticket board',
+        'access support ticket admin dashboard',
+        'access support users list',
+        'administer users',
+        'access content',
+      ],
+    ],
+  ];
+
+  foreach ($roles as $id => $info) {
+    $role = Role::load($id);
+    if (!$role) {
+      $role = Role::create([
+        'id' => $id,
+        'label' => $info['label'],
+      ]);
+    }
+
+    foreach ($info['permissions'] as $permission) {
+      $role->grantPermission($permission);
+    }
+
+    if ($role->hasPermission('force status transition')) {
+      $role->revokePermission('force status transition');
+    }
+
+    $role->save();
+  }
+}
+
+/**
+ * Demo users created by the module installer.
+ *
+ * @return list<string>
+ */
+function _support_tickets_demo_usernames(): array {
+  return ['customer1', 'customer2', 'agent1', 'agent2', 'support_admin'];
+}
+
+/**
+ * Creates demo users for testing.
+ */
+function _support_tickets_create_users(): void {
+  $users = [
+    'customer1' => ['mail' => 'customer1@example.com', 'roles' => ['support_customer']],
+    'customer2' => ['mail' => 'customer2@example.com', 'roles' => ['support_customer']],
+    'agent1' => ['mail' => 'agent1@example.com', 'roles' => ['support_agent']],
+    'agent2' => ['mail' => 'agent2@example.com', 'roles' => ['support_agent']],
+    'support_admin' => ['mail' => 'admin@example.com', 'roles' => ['support_admin']],
+  ];
+
+  $storage = \Drupal::entityTypeManager()->getStorage('user');
+
+  foreach ($users as $name => $info) {
+    $existing = $storage->loadByProperties(['name' => $name]);
+    $user = $existing ? reset($existing) : NULL;
+
+    if (!$user instanceof User) {
+      $user = User::create([
+        'name' => $name,
+        'mail' => $info['mail'],
+        'pass' => 'demo1234',
+        'status' => 1,
+      ]);
+    }
+
+    foreach ($info['roles'] as $role_id) {
+      if (!$user->hasRole($role_id)) {
+        $user->addRole($role_id);
+      }
+    }
+
+    $user->save();
+  }
+}
+
+/**
+ * Deletes demo users created during install.
+ */
+function _support_tickets_delete_demo_users(): void {
+  $storage = \Drupal::entityTypeManager()->getStorage('user');
+  foreach (_support_tickets_demo_usernames() as $name) {
+    $users = $storage->loadByProperties(['name' => $name]);
+    $user = $users ? reset($users) : NULL;
+    if ($user instanceof User && !$user->isAnonymous()) {
+      $user->delete();
+    }
+  }
+}
+
+/**
+ * Deletes support portal roles created during install.
+ */
+function _support_tickets_delete_roles(): void {
+  foreach (['support_customer', 'support_agent', 'support_admin'] as $role_id) {
+    $role = Role::load($role_id);
+    if ($role) {
+      $role->delete();
+    }
+  }
+}
+
+/**
+ * Creates sample tickets across all statuses.
+ */
+function _support_tickets_create_sample_tickets(): void {
+  $storage = \Drupal::entityTypeManager()->getStorage('support_ticket');
+  $existing = $storage->getQuery()->accessCheck(FALSE)->count()->execute();
+  if ($existing > 0) {
+    return;
+  }
+
+  $customer1 = _support_tickets_get_user_id('customer1');
+  $customer2 = _support_tickets_get_user_id('customer2');
+  $agent1 = _support_tickets_get_user_id('agent1');
+  $agent2 = _support_tickets_get_user_id('agent2');
+
+  $samples = [
+    [
+      'title' => 'Cannot upload profile photo',
+      'description' => 'When I try to upload a profile photo, the page shows a generic error.',
+      'priority' => SupportTicketInterface::PRIORITY_MEDIUM,
+      'status' => SupportTicketInterface::STATUS_OPEN,
+      'uid' => $customer1,
+      'assigned_to' => NULL,
+      'story_points' => 3,
+    ],
+    [
+      'title' => 'Memory leak on cron run',
+      'description' => 'Server memory spikes when cron runs at midnight.',
+      'priority' => SupportTicketInterface::PRIORITY_HIGH,
+      'status' => SupportTicketInterface::STATUS_IN_PROGRESS,
+      'uid' => $customer1,
+      'assigned_to' => $agent1,
+      'story_points' => 8,
+      'comment_count' => 1,
+    ],
+    [
+      'title' => 'Invoice showing incorrect total',
+      'description' => 'My latest invoice total does not match the line items.',
+      'priority' => SupportTicketInterface::PRIORITY_MEDIUM,
+      'status' => SupportTicketInterface::STATUS_IN_PROGRESS,
+      'uid' => $customer2,
+      'assigned_to' => $agent2,
+      'story_points' => 5,
+      'comment_count' => 1,
+    ],
+    [
+      'title' => 'Fix profile typo',
+      'description' => 'Typo in the default profile template.',
+      'priority' => SupportTicketInterface::PRIORITY_LOW,
+      'status' => SupportTicketInterface::STATUS_RESOLVED,
+      'uid' => $customer2,
+      'assigned_to' => $agent1,
+      'story_points' => 1,
+    ],
+    [
+      'title' => 'Broken login link on home page',
+      'description' => 'The login link in the footer returns a 404.',
+      'priority' => SupportTicketInterface::PRIORITY_HIGH,
+      'status' => SupportTicketInterface::STATUS_CLOSED,
+      'uid' => $customer1,
+      'assigned_to' => $agent1,
+      'story_points' => 2,
+    ],
+    [
+      'title' => 'Auth API failing',
+      'description' => 'Third-party auth API returns 500 errors intermittently.',
+      'priority' => SupportTicketInterface::PRIORITY_HIGH,
+      'status' => SupportTicketInterface::STATUS_OPEN,
+      'uid' => $customer2,
+      'assigned_to' => NULL,
+      'story_points' => 7,
+    ],
+    [
+      'title' => 'UI form overflow on mobile',
+      'description' => 'Contact form overflows on small screens.',
+      'priority' => SupportTicketInterface::PRIORITY_LOW,
+      'status' => SupportTicketInterface::STATUS_CANCELLED,
+      'uid' => $customer1,
+      'assigned_to' => $agent2,
+      'story_points' => 2,
+    ],
+    [
+      'title' => 'Payment gateway timeout errors',
+      'description' => 'Checkout fails with a gateway timeout after 30 seconds on large carts.',
+      'priority' => SupportTicketInterface::PRIORITY_HIGH,
+      'status' => SupportTicketInterface::STATUS_IN_PROGRESS,
+      'uid' => $customer1,
+      'assigned_to' => $agent2,
+      'story_points' => 3,
+      'comment_count' => 10,
+    ],
+    [
+      'title' => 'Dashboard not loading after update',
+      'description' => 'The analytics dashboard shows a blank screen since the last release.',
+      'priority' => SupportTicketInterface::PRIORITY_HIGH,
+      'status' => SupportTicketInterface::STATUS_IN_PROGRESS,
+      'uid' => $customer2,
+      'assigned_to' => $agent2,
+      'story_points' => 10,
+      'comment_count' => 10,
+    ],
+    [
+      'title' => 'Critical data sync failure',
+      'description' => 'Nightly CRM sync stopped completing and records are out of date.',
+      'priority' => SupportTicketInterface::PRIORITY_HIGH,
+      'status' => SupportTicketInterface::STATUS_IN_PROGRESS,
+      'uid' => $customer1,
+      'assigned_to' => $agent2,
+      'story_points' => 2,
+      'comment_count' => 10,
+    ],
+  ];
+
+  foreach ($samples as $sample) {
+    $comment_count = (int) ($sample['comment_count'] ?? 0);
+    unset($sample['comment_count']);
+
+    /** @var \Drupal\support_tickets\Entity\SupportTicketInterface $ticket */
+    $ticket = $storage->create($sample);
+    $ticket->save();
+
+    if ($comment_count > 0) {
+      _support_tickets_create_sample_comments($ticket, $comment_count, $agent1, $agent2, $customer1, $customer2);
+    }
+  }
+}
+
+/**
+ * Creates sample comments for a ticket.
+ *
+ * @param \Drupal\support_tickets\Entity\SupportTicketInterface $ticket
+ *   The ticket receiving comments.
+ * @param int $count
+ *   Number of comments to create.
+ * @param int $agent1
+ *   User ID for agent1.
+ * @param int $agent2
+ *   User ID for agent2.
+ * @param int $customer1
+ *   User ID for customer1.
+ * @param int $customer2
+ *   User ID for customer2.
+ */
+function _support_tickets_create_sample_comments(
+  SupportTicketInterface $ticket,
+  int $count,
+  int $agent1,
+  int $agent2,
+  int $customer1,
+  int $customer2,
+): void {
+  $messages = [
+    'Thanks for the report. We are investigating this issue.',
+    'Can you share the exact time the error occurred?',
+    'I reproduced this in staging and see the same timeout.',
+    'We have identified a slow query in the payment callback.',
+    'A fix is being prepared and will be deployed tonight.',
+    'The deployment completed. Please retest when you can.',
+    'Still seeing the issue on my end after clearing cache.',
+    'We found an edge case with discounted line items.',
+    'A follow-up patch is rolling out now.',
+    'This should be resolved. Let us know if anything else comes up.',
+  ];
+
+  $authors = [$customer1, $agent2, $customer2, $agent2, $agent1, $agent2, $customer1, $agent2, $agent1, $agent2];
+  $base_time = \Drupal::time()->getRequestTime() - ($count * 3600);
+
+  for ($i = 0; $i < $count; $i++) {
+    SupportTicketComment::create([
+      'ticket_id' => $ticket->id(),
+      'message' => [
+        'value' => $messages[$i] ?? 'Sample comment ' . ($i + 1) . ' on ticket #' . $ticket->id() . '.',
+        'format' => 'plain_text',
+      ],
+      'uid' => $authors[$i] ?? $agent2,
+      'created' => $base_time + ($i * 3600),
+    ])->save();
+  }
+}
+
+/**
+ * Gets a user ID by username.
+ */
+function _support_tickets_get_user_id(string $name): int {
+  $users = \Drupal::entityTypeManager()->getStorage('user')->loadByProperties(['name' => $name]);
+  $user = reset($users);
+  return $user ? (int) $user->id() : 1;
+}

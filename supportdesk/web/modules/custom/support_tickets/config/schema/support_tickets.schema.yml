@@ -1,0 +1,53 @@
+support_tickets.settings:
+  type: config_object
+  label: 'Support tickets settings'
+  mapping:
+    date_format:
+      type: string
+      label: 'Ticket date display format'
+    date_time_format:
+      type: string
+      label: 'Ticket time display format'
+    comment_date_format:
+      type: string
+      label: 'Comment date display format'
+    comment_time_format:
+      type: string
+      label: 'Comment time display format'
+    delete_warning_message:
+      type: string
+      label: 'Ticket delete warning message'
+
+support_tickets.workflow:
+  type: config_object
+  label: 'Support ticket workflow configuration'
+  mapping:
+    transitions:
+      type: mapping
+      label: 'Allowed transitions'
+      mapping:
+        open:
+          type: sequence
+          label: 'Open transitions'
+          sequence:
+            type: string
+        in_progress:
+          type: sequence
+          label: 'In progress transitions'
+          sequence:
+            type: string
+        resolved:
+          type: sequence
+          label: 'Resolved transitions'
+          sequence:
+            type: string
+        closed:
+          type: sequence
+          label: 'Closed transitions'
+          sequence:
+            type: string
+        cancelled:
+          type: sequence
+          label: 'Cancelled transitions'
+          sequence:
+            type: string

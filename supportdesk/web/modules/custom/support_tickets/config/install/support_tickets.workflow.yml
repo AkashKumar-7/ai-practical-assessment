@@ -1,0 +1,11 @@
+transitions:
+  open:
+    - in_progress
+    - cancelled
+  in_progress:
+    - resolved
+    - cancelled
+  resolved:
+    - closed
+  closed: []
+  cancelled: []

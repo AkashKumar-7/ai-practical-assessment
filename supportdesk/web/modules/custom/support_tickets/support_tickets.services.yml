@@ -1,0 +1,100 @@
+parameters:
+  support_tickets.skip_procedural_hook_scan: false
+
+services:
+  _defaults:
+    autoconfigure: true
+
+  support_tickets.workflow_config:
+    class: Drupal\support_tickets\Service\WorkflowConfigService
+    arguments: ['@config.factory']
+
+  support_tickets.state_machine:
+    class: Drupal\support_tickets\Service\SupportTicketStateMachine
+    arguments: ['@support_tickets.workflow_config']
+
+  support_tickets.ticket_manager:
+    class: Drupal\support_tickets\Service\TicketManager
+    autowire: true
+
+  support_tickets.user_manager:
+    class: Drupal\support_tickets\Service\SupportUserManager
+    arguments: ['@entity_type.manager', '@database']
+
+  support_tickets.date_formatter:
+    class: Drupal\support_tickets\Service\SupportTicketDateFormatter
+    arguments: ['@config.factory', '@date.formatter']
+
+  Drupal\support_tickets\Service\SupportTicketDateFormatter: '@support_tickets.date_formatter'
+
+  support_tickets.ticket_access:
+    class: Drupal\support_tickets\Service\TicketAccessService
+    arguments: ['@entity_type.manager']
+
+  support_tickets.ticket_detail_partials:
+    class: Drupal\support_tickets\Service\TicketDetailPartialBuilder
+    arguments:
+      - '@entity_type.manager'
+      - '@support_tickets.state_machine'
+      - '@support_tickets.ticket_access'
+      - '@support_tickets.ticket_manager'
+      - '@support_tickets.date_formatter'
+      - '@form_builder'
+      - '@config.factory'
+      - '@request_stack'
+
+  support_tickets.comment_ajax:
+    class: Drupal\support_tickets\Service\TicketCommentAjaxHandler
+    arguments:
+      - '@entity_type.manager'
+      - '@support_tickets.ticket_detail_partials'
+
+  support_tickets.inline_ajax:
+    class: Drupal\support_tickets\Service\TicketInlineAjaxHandler
+    arguments:
+      - '@entity_type.manager'
+      - '@support_tickets.ticket_detail_partials'
+      - '@current_user'
+
+  Drupal\support_tickets\Hook\SupportTicketHooks:
+    arguments: ['@support_tickets.state_machine', '@entity_type.manager', '@support_tickets.ticket_access', '@current_user']
+
+  Drupal\support_tickets\Hook\SupportTicketPageHooks:
+    arguments: ['@current_route_match', '@current_user', '@support_tickets.project_flow']
+
+  Drupal\support_tickets\Hook\SupportTicketUserHooks:
+    arguments: ['@current_route_match', '@current_user', '@support_tickets.project_flow', '@support_tickets.user_profile']
+
+  Drupal\support_tickets\Hook\SupportTicketAuthHooks:
+    arguments: ['@current_user', '@support_tickets.project_flow', '@request_stack']
+
+  Drupal\support_tickets\Hook\SupportTicketMenuHooks:
+    arguments: ['@current_user', '@support_tickets.project_flow']
+
+  support_tickets.project_flow:
+    class: Drupal\support_tickets\Service\SupportProjectFlowService
+    arguments: ['@current_route_match', '@entity_type.manager']
+
+  support_tickets.user_profile:
+    class: Drupal\support_tickets\Service\SupportUserProfileBuilder
+    arguments: ['@entity_type.manager', '@date.formatter']
+
+  support_tickets.breadcrumb:
+    class: Drupal\support_tickets\Breadcrumb\SupportTicketBreadcrumbBuilder
+    arguments: ['@support_tickets.project_flow', '@current_user']
+    tags:
+      - { name: breadcrumb_builder, priority: 1010 }
+
+  support_tickets.route_access_subscriber:
+    class: Drupal\support_tickets\EventSubscriber\SupportRouteAccessSubscriber
+    arguments: ['@current_user', '@current_route_match', '@support_tickets.project_flow']
+    tags:
+      - { name: event_subscriber }
+
+  support_tickets.uninstall_validator:
+    class: Drupal\support_tickets\Service\SupportTicketsUninstallValidator
+    arguments: ['@entity_type.manager']
+    tags:
+      - { name: module_install.uninstall_validator, priority: 1000 }
+
+  Drupal\support_tickets\Hook\SupportTicketHelpHooks: ~

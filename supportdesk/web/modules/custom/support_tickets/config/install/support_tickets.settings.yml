@@ -1,0 +1,5 @@
+date_format: 'j F, Y'
+date_time_format: ''
+comment_date_format: 'j F Y'
+comment_time_format: 'g:i a'
+delete_warning_message: 'Deleting this ticket will permanently remove all associated comments.'

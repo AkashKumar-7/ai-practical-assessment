@@ -1,0 +1,158 @@
+<?php
+
+/**
+ * @file
+ * Theme hooks for support tickets module.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_theme().
+ */
+function support_tickets_theme(array $existing, string $type, string $theme, string $path): array {
+  return [
+    'support_ticket_list' => [
+      'variables' => [
+        'intro' => [],
+        'total_count' => 0,
+        'per_page' => 10,
+        'page_info' => [],
+        'tickets' => [],
+        'filter_form' => NULL,
+        'create_link' => NULL,
+        'pager' => NULL,
+      ],
+      'template' => 'support-ticket-list',
+    ],
+    'support_ticket_detail' => [
+      'variables' => [
+        'ticket' => [],
+        'comments_list' => NULL,
+        'comment_sort_form' => NULL,
+        'comment_form' => NULL,
+        'status_messages' => NULL,
+        'comments_heading' => NULL,
+        'header_badges' => NULL,
+        'header_meta' => NULL,
+        'meta_box' => NULL,
+        'sidebar_forms' => NULL,
+        'sidebar_footer' => NULL,
+        'edit_link' => NULL,
+        'delete_link' => NULL,
+      ],
+      'template' => 'support-ticket-detail',
+    ],
+    'support_ticket_detail_badges' => [
+      'variables' => [
+        'ticket' => [],
+      ],
+      'template' => 'support-ticket-detail-badges',
+    ],
+    'support_ticket_detail_header_meta' => [
+      'variables' => [
+        'ticket' => [],
+        'show_story_points' => FALSE,
+      ],
+      'template' => 'support-ticket-detail-header-meta',
+    ],
+    'support_ticket_detail_comments_list' => [
+      'variables' => [
+        'comments' => [],
+        'total_count' => 0,
+        'has_more' => FALSE,
+        'sort' => 'desc',
+        'ticket_id' => 0,
+        'load_more' => NULL,
+      ],
+      'template' => 'support-ticket-detail-comments-list',
+    ],
+    'support_ticket_detail_meta_box' => [
+      'variables' => [
+        'ticket' => [],
+        'show_assignee' => TRUE,
+        'show_priority' => TRUE,
+        'show_story_points' => FALSE,
+        'status_form' => NULL,
+        'status_warning' => NULL,
+      ],
+      'template' => 'support-ticket-detail-meta-box',
+    ],
+    'support_ticket_detail_priority' => [
+      'variables' => [
+        'ticket' => [],
+      ],
+      'template' => 'support-ticket-detail-priority',
+    ],
+    'support_ticket_detail_sidebar_footer' => [
+      'variables' => [
+        'ticket' => [],
+      ],
+      'template' => 'support-ticket-detail-sidebar-footer',
+    ],
+    'support_ticket_detail_sidebar_forms' => [
+      'variables' => [
+        'ticket' => [],
+        'assignment_form' => NULL,
+        'priority_display' => NULL,
+        'story_points_form' => NULL,
+      ],
+      'template' => 'support-ticket-detail-sidebar-forms',
+    ],
+    'support_ticket_board' => [
+      'variables' => [
+        'intro' => [],
+        'total_count' => 0,
+        'using_default_dates' => FALSE,
+        'filter_form' => NULL,
+        'columns' => [],
+      ],
+      'template' => 'support-ticket-board',
+    ],
+    'support_ticket_customer_board' => [
+      'variables' => [
+        'intro' => [],
+        'total_count' => 0,
+        'filter_form' => NULL,
+        'buckets' => [],
+        'create_link' => NULL,
+      ],
+      'template' => 'support-ticket-customer-board',
+    ],
+    'support_ticket_admin_dashboard' => [
+      'variables' => [
+        'intro' => [],
+        'stats_cards' => [],
+        'stale_tickets' => [],
+        'list_url' => NULL,
+      ],
+      'template' => 'support-ticket-admin-dashboard',
+    ],
+    'support_user_list' => [
+      'variables' => [
+        'intro' => [],
+        'total_count' => 0,
+        'per_page' => 50,
+        'page_info' => [],
+        'filter_form' => NULL,
+        'list_form' => NULL,
+        'pager' => NULL,
+      ],
+      'template' => 'support-user-list',
+    ],
+    'support_workflow_settings' => [
+      'variables' => [
+        'intro' => [],
+        'form' => NULL,
+      ],
+      'template' => 'support-workflow-settings',
+    ],
+    'support_user_profile' => [
+      'variables' => [
+        'profile' => [],
+        'edit_link' => NULL,
+      ],
+      'template' => 'support-user-profile',
+    ],
+  ];
+}

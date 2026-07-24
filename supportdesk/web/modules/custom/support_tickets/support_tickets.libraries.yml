@@ -1,0 +1,23 @@
+support_tickets:
+  version: 1.1
+  css:
+    theme:
+      css/portal-base.css: {}
+      css/ticket-listing.css: {}
+      css/ticket-detail.css: {}
+      css/ticket-boards.css: {}
+      css/admin-pages.css: {}
+      css/responsive.css: {}
+  dependencies:
+    - core/drupal
+
+ticket-inline-forms:
+  version: 1.1
+  js:
+    js/ticket-inline-forms.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupal.debounce
+    - core/jquery
+    - core/once
+    - core/drupal.ajax

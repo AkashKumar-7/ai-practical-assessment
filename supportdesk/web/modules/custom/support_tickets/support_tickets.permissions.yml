@@ -1,0 +1,42 @@
+create support tickets:
+  title: 'Create support tickets'
+
+view own support tickets:
+  title: 'View own support tickets'
+
+view all support tickets:
+  title: 'View all support tickets'
+
+edit support tickets:
+  title: 'Edit support tickets'
+
+assign support tickets:
+  title: 'Assign support tickets to agents'
+
+edit assigned support tickets:
+  title: 'Edit assigned support tickets'
+
+transition support tickets:
+  title: 'Transition support tickets'
+
+add ticket comments:
+  title: 'Add ticket comments'
+
+administer support tickets:
+  title: 'Administer support tickets'
+  restrict access: true
+
+delete support tickets:
+  title: 'Delete support tickets'
+
+delete own support tickets:
+  title: 'Delete own open unassigned support tickets'
+
+access support ticket board:
+  title: 'Access support ticket Kanban board'
+
+access support ticket admin dashboard:
+  title: 'Access support ticket admin dashboard'
+
+access support users list:
+  title: 'Access support users list'

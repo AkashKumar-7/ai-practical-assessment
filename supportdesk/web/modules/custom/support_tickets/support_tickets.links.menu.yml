@@ -1,0 +1,35 @@
+support_tickets.admin_dashboard_menu:
+  title: 'Dashboard'
+  route_name: support_tickets.admin_dashboard
+  menu_name: main
+  weight: 0
+
+support_tickets.ticket_list_menu:
+  title: 'Support Tickets'
+  route_name: support_tickets.ticket_list
+  menu_name: main
+  weight: 1
+
+support_tickets.admin_users_menu:
+  title: 'All Users'
+  route_name: support_tickets.user_list
+  menu_name: main
+  weight: 2
+
+support_tickets.workflow_menu:
+  title: 'Workflow'
+  route_name: support_tickets.workflow_config
+  menu_name: main
+  weight: 3
+
+support_tickets.agent_board_menu:
+  title: 'My Board'
+  route_name: support_tickets.board
+  menu_name: main
+  weight: 0
+
+support_tickets.customer_my_requests_menu:
+  title: 'My Requests'
+  route_name: support_tickets.my_requests
+  menu_name: main
+  weight: 0

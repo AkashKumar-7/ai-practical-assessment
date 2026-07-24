@@ -1,0 +1,102 @@
+support_tickets.ticket_list:
+  path: '/ticket-listing'
+  defaults:
+    _controller: '\Drupal\support_tickets\Controller\TicketListController::list'
+    _title: 'Support tickets'
+  requirements:
+    _permission: 'view all support tickets'
+
+support_tickets.ticket_create:
+  path: '/ticket/create'
+  defaults:
+    _entity_form: 'support_ticket.add'
+    _title: 'Create ticket'
+  requirements:
+    _permission: 'create support tickets'
+
+support_tickets.ticket_view:
+  path: '/ticket/{support_ticket}'
+  defaults:
+    _controller: '\Drupal\support_tickets\Controller\TicketViewController::view'
+    _title_callback: '\Drupal\support_tickets\Controller\TicketViewController::title'
+  requirements:
+    _custom_access: '\Drupal\support_tickets\Access\TicketRouteAccess::view'
+  options:
+    parameters:
+      support_ticket:
+        type: entity:support_ticket
+
+support_tickets.ticket_comments_load_more:
+  path: '/ticket/{support_ticket}/comments/load-more'
+  defaults:
+    _controller: '\Drupal\support_tickets\Controller\TicketCommentsController::loadMore'
+  requirements:
+    _custom_access: '\Drupal\support_tickets\Access\TicketRouteAccess::view'
+  options:
+    parameters:
+      support_ticket:
+        type: entity:support_ticket
+
+support_tickets.ticket_edit:
+  path: '/ticket/{support_ticket}/edit'
+  defaults:
+    _entity_form: 'support_ticket.edit'
+    _title: 'Edit ticket'
+  requirements:
+    _custom_access: '\Drupal\support_tickets\Access\TicketRouteAccess::update'
+  options:
+    parameters:
+      support_ticket:
+        type: entity:support_ticket
+
+support_tickets.ticket_delete:
+  path: '/ticket/{support_ticket}/delete'
+  defaults:
+    _form: '\Drupal\support_tickets\Form\SupportTicketDeleteForm'
+    _title: 'Delete ticket'
+  requirements:
+    _custom_access: '\Drupal\support_tickets\Access\TicketRouteAccess::delete'
+  options:
+    parameters:
+      support_ticket:
+        type: entity:support_ticket
+
+support_tickets.board:
+  path: '/ticket/board'
+  defaults:
+    _controller: '\Drupal\support_tickets\Controller\TicketBoardController::board'
+    _title: 'My Board'
+  requirements:
+    _permission: 'access support ticket board'
+
+support_tickets.my_requests:
+  path: '/ticket/my-requests'
+  defaults:
+    _controller: '\Drupal\support_tickets\Controller\CustomerBoardController::myRequests'
+    _title: 'My requests'
+  requirements:
+    _permission: 'view own support tickets'
+
+support_tickets.admin_dashboard:
+  path: '/ticket/admin-dashboard'
+  defaults:
+    _controller: '\Drupal\support_tickets\Controller\AdminDashboardController::dashboard'
+    _title: 'Support dashboard'
+  requirements:
+    _permission: 'access support ticket admin dashboard'
+
+support_tickets.user_list:
+  path: '/support/users'
+  defaults:
+    _controller: '\Drupal\support_tickets\Controller\SupportUserListController::list'
+    _title: 'All Users'
+  requirements:
+    _permission: 'access support users list'
+
+support_tickets.workflow_config:
+  path: '/support/workflow'
+  defaults:
+    _controller: '\Drupal\support_tickets\Controller\WorkflowSettingsController::settings'
+    _title: 'Workflow'
+  requirements:
+    _permission: 'administer support tickets'
