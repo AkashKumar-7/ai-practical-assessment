@@ -70,14 +70,17 @@ PHPUnit configuration lives in [`supportdesk/phpunit.xml`](supportdesk/phpunit.x
 # Unit tests only
 ddev exec "./vendor/bin/phpunit -c phpunit.xml --testsuite support_tickets-unit"
 
-# Kernel + unit tests
+# Kernel + unit tests (default)
 ddev exec "./vendor/bin/phpunit -c phpunit.xml --testsuite support_tickets-unit,support_tickets-kernel"
 
-# Functional browser tests (AJAX load-more)
-ddev exec "./vendor/bin/phpunit -c phpunit.xml --testsuite support_tickets-functional"
+# Full module suite (same as kernel + unit)
+ddev exec "./vendor/bin/phpunit -c phpunit.xml"
+```
 
-# FunctionalJavascript tests (requires ChromeDriver on port 4444)
-ddev exec "./vendor/bin/phpunit -c phpunit.xml --testsuite support_tickets-functional-javascript --group javascript"
+If PHPUnit warns that `web/sites/simpletest/browser_output` is not writable:
+
+```bash
+ddev exec "mkdir -p web/sites/simpletest/browser_output && chmod -R 777 web/sites/simpletest"
 ```
 
 See [test-results.md](test-results.md) and [test-strategy.md](test-strategy.md) for suite details.

@@ -7,12 +7,12 @@
 **Primary AI Tool Used:** Cursor  
 **Project Option Selected:** Backend-heavy (custom Drupal module)
 
-**Assessment Start Date:** July 2026  
-**Submission Date:** July 13, 2026
+**Assessment Start Date:** July 17, 2026  
+**Submission Date:** July 24 2026
 
 ## Project Summary
 
-Support Ticket Management System built as a custom Drupal 11 module (`support_tickets`) with content entities, enforced status state machine, role-based portal UI, comments with AJAX load-more, search/filter/pagination, workflow and display settings, custom user listing, and 41 automated PHPUnit tests.
+Support Ticket Management System built as a custom Drupal 11 module (`support_tickets`) with content entities, enforced status state machine, role-based portal UI, comments with AJAX load-more, search/filter/pagination, workflow and display settings, custom user listing, and 44 automated PHPUnit tests (unit + kernel).
 
 **Repository:** `ai-practical-assessment/`  
 **Module path:** `supportdesk/web/modules/custom/support_tickets/`  
@@ -34,7 +34,7 @@ Support Ticket Management System built as a custom Drupal 11 module (`support_ti
 - DDEV (local Drupal 11 environment)
 - Drush 13
 - Cursor AI with persistent `.cursor/rules/developer-guidlines.mdc` and `.cursor/rules/drupal-code-comment-rules.mdc`
-- PHPUnit 11 via `drupal/core-dev` (unit, kernel, functional, functional-javascript)
+- PHPUnit 11 via `drupal/core-dev` (unit and kernel suites)
 
 ## Setup Summary
 

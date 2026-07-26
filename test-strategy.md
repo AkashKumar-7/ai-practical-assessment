@@ -2,7 +2,7 @@
 
 ## Framework
 
-All tests use **PHPUnit 11** via `drupal/core-dev`. Drupal's legacy SimpleTest framework was removed from core; kernel, functional, and JavaScript tests extend PHPUnit-based Drupal test base classes.
+All tests use **PHPUnit 11** via `drupal/core-dev`. Drupal's legacy SimpleTest framework was removed from core; kernel tests extend PHPUnit-based Drupal test base classes.
 
 ## Test Scope
 
@@ -16,7 +16,6 @@ All tests use **PHPUnit 11** via `drupal/core-dev`. Drupal's legacy SimpleTest f
 - Breadcrumb trails per role
 - User profile rendering
 - Unit tests for pure transition logic
-- **Browser/functional AJAX tests** for comment load-more and ticket detail UI
 
 ## Unit Tests
 
@@ -40,22 +39,6 @@ All tests use **PHPUnit 11** via `drupal/core-dev`. Drupal's legacy SimpleTest f
 | `SupportUserProfileTest` | 2 | Customer profile build, entity metadata retention |
 | `SupportUserListTest` | 2 | User listing filters and pagination |
 
-## Functional (Browser) Tests
-
-| Class | Methods | Coverage |
-|-------|---------|----------|
-| `TicketCommentLoadMoreAjaxTest` | 2 | AJAX load-more JSON commands; load-more link on ticket detail page |
-
-Requires the site base URL configured in `phpunit.xml` (`SIMPLETEST_BASE_URL`). Uses Drupal's internal HTTP client via `BrowserTestBase` (no ChromeDriver).
-
-## FunctionalJavascript Tests
-
-| Class | Methods | Coverage |
-|-------|---------|----------|
-| `TicketDetailAjaxJavascriptTest` | 2 | Click "Load more comments" via AJAX; status picker AJAX update |
-
-Requires ChromeDriver at `http://localhost:4444`. Run separately with `--group javascript`.
-
 ## Edge Case Tests
 
 - Invalid transition via service and entity presave
@@ -64,35 +47,29 @@ Requires ChromeDriver at `http://localhost:4444`. Run separately with `--group j
 - Cross-customer access denial
 - Entity autocomplete route allowed for agents
 - Date range boundary on listing and board
-- AJAX load-more reveals next comment batch without full page reload
 
 ## Tests Not Covered (and why)
 
+- **Browser/functional AJAX tests** — Comment load-more and inline status forms are tested manually; automated `BrowserTestBase` suite not committed in this submission
+- **FunctionalJavascript tests** — Would require ChromeDriver; out of scope for default test run
 - **Concurrent edit conflicts** — Out of scope; Drupal last-save-wins applies
 - **Performance/load tests** — Not required for assessment scope
-- **Assignment autocomplete UI** — Covered by kernel flow test for route allowlist; browser interaction not yet automated
+- **Assignment autocomplete UI** — Covered by kernel flow test for route allowlist; browser interaction not automated
 
 ## Running Tests
 
-PHPUnit configuration lives in [`supportdesk/phpunit.xml`](supportdesk/phpunit.xml). Run tests from the **repository root** (`ai-practical-assessment/`); DDEV `working_dir` is set to `supportdesk/`. Kernel and browser test bases read `SIMPLETEST_DB` and `SIMPLETEST_BASE_URL` from that file — legacy environment variable names retained by Drupal core, not the removed SimpleTest framework.
+PHPUnit configuration lives in [`supportdesk/phpunit.xml`](supportdesk/phpunit.xml). Run tests from the **repository root** (`ai-practical-assessment/`); DDEV `working_dir` is set to `supportdesk/`. Kernel test bases read `SIMPLETEST_DB` and `SIMPLETEST_BASE_URL` from that file — legacy environment variable names retained by Drupal core.
 
-### All kernel and unit tests (default CI)
+### Unit tests only
+
+```bash
+ddev exec "./vendor/bin/phpunit -c phpunit.xml --testsuite support_tickets-unit"
+```
+
+### All kernel and unit tests (default)
 
 ```bash
 ddev exec "./vendor/bin/phpunit -c phpunit.xml --testsuite support_tickets-unit,support_tickets-kernel"
-```
-
-### Functional browser tests (AJAX HTTP + page assertions)
-
-```bash
-ddev exec "./vendor/bin/phpunit -c phpunit.xml --testsuite support_tickets-functional"
-```
-
-### FunctionalJavascript tests (requires ChromeDriver on port 4444)
-
-```bash
-# Start ChromeDriver in DDEV or host, then:
-ddev exec "./vendor/bin/phpunit -c phpunit.xml --testsuite support_tickets-functional-javascript --group javascript"
 ```
 
 ### Full module suite

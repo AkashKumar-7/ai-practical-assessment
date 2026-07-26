@@ -13,7 +13,7 @@ To satisfy the "no contrib modules, no standard content types" rule, we will imp
 * Status: status (String/Enum, Default: open) -> Driven by State Machine.
 * Assigned To: assigned_to (EntityReference to user, Null should be shown as unassigned)
 * Created By: uid (EntityReference to user, Required)
-* Created/Updated: created, changed (Timestamp) (For User the date format should be like 11 July, 2026). Date format should be customisable easily.
+* Created/Updated: created, changed (Timestamp) (For User the date format should be like 17 July, 2026). Date format should be customisable easily.
 * Story point (Number to calulate the efforts to solve the ticket). Range should be (0 - 10)
 
 ## Entity 2: Comment (support_ticket_comment)

@@ -218,17 +218,15 @@ From the **application root** (`supportdesk/`, where `phpunit.xml` is located):
 # Unit tests
 ./vendor/bin/phpunit -c phpunit.xml --testsuite support_tickets-unit
 
-# Kernel + unit
+# Kernel + unit (default)
 ./vendor/bin/phpunit -c phpunit.xml \
   --testsuite support_tickets-unit,support_tickets-kernel
 
-# Functional browser tests (AJAX load-more)
-./vendor/bin/phpunit -c phpunit.xml --testsuite support_tickets-functional
+# Full module suite
+./vendor/bin/phpunit -c phpunit.xml
 ```
 
-FunctionalJavascript tests (`TicketDetailAjaxJavascriptTest`) require
-ChromeDriver on port 4444 and are run separately with the
-`support_tickets-functional-javascript` test suite.
+From the **repository root**, use `ddev exec` (see root [README.md](../../../../../README.md)).
 
 See the project [test-strategy.md](../../../../../test-strategy.md) and
 [test-results.md](../../../../../test-results.md) for coverage details.
@@ -275,7 +273,7 @@ detail page.
 
 ## Maintainers
 
-- Akash Kumar — Senior Drupal developer (assessment submission, July 2026)
+- Akash Kumar — Senior Drupal developer
 
 For project-level setup (DDEV, Composer, submission artifacts), see the
 repository [README.md](../../../../../README.md).
